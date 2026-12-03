@@ -2,27 +2,27 @@
   "source": "FantasyPros Expert Consensus Rankings (ECR)",
   "format": "PPR",
   "year": 2026,
-  "updatedAt": "2026-12-01T23:52:19.049030Z",
+  "updatedAt": "2026-12-03T05:00:20.990281Z",
   "requestCount": 7,
   "positionMeta": {
     "QB": {
       "count": 10,
-      "totalExperts": 173,
+      "totalExperts": 178,
       "lastUpdated": "9/10"
     },
     "RB": {
       "count": 10,
-      "totalExperts": 176,
+      "totalExperts": 182,
       "lastUpdated": "9/10"
     },
     "WR": {
       "count": 10,
-      "totalExperts": 174,
+      "totalExperts": 180,
       "lastUpdated": "9/10"
     },
     "TE": {
       "count": 10,
-      "totalExperts": 166,
+      "totalExperts": 169,
       "lastUpdated": "9/10"
     },
     "K": {
@@ -32,7 +32,7 @@
     },
     "DST": {
       "count": 10,
-      "totalExperts": 125,
+      "totalExperts": 126,
       "lastUpdated": "9/10"
     }
   },
@@ -610,17 +610,6 @@
       "pos_rank": "DST9"
     },
     {
-      "fp_player_id": "23021",
-      "name": "Kenneth Walker III",
-      "position": "RB",
-      "team": "KC",
-      "bye_week": "5",
-      "overall_ecr": null,
-      "position_ecr": 9,
-      "tier": 2,
-      "pos_rank": "RB9"
-    },
-    {
       "fp_player_id": "20130",
       "name": "Nico Collins",
       "position": "WR",
@@ -628,8 +617,19 @@
       "bye_week": "8",
       "overall_ecr": null,
       "position_ecr": 9,
-      "tier": 3,
+      "tier": 2,
       "pos_rank": "WR9"
+    },
+    {
+      "fp_player_id": "25395",
+      "name": "Omarion Hampton",
+      "position": "RB",
+      "team": "LAC",
+      "bye_week": "7",
+      "overall_ecr": null,
+      "position_ecr": 9,
+      "tier": 2,
+      "pos_rank": "RB9"
     },
     {
       "fp_player_id": "19780",
@@ -676,11 +676,11 @@
       "pos_rank": "QB10"
     },
     {
-      "fp_player_id": "25395",
-      "name": "Omarion Hampton",
+      "fp_player_id": "23021",
+      "name": "Kenneth Walker III",
       "position": "RB",
-      "team": "LAC",
-      "bye_week": "7",
+      "team": "KC",
+      "bye_week": "5",
       "overall_ecr": null,
       "position_ecr": 10,
       "tier": 2,
