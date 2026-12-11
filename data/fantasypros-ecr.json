@@ -2,7 +2,7 @@
   "source": "FantasyPros Expert Consensus Rankings (ECR)",
   "format": "PPR",
   "year": 2026,
-  "updatedAt": "2026-12-10T20:52:42.282881Z",
+  "updatedAt": "2026-12-11T21:57:43.919616Z",
   "requestCount": 7,
   "positionMeta": {
     "QB": {
@@ -17,7 +17,7 @@
     },
     "WR": {
       "count": 10,
-      "totalExperts": 176,
+      "totalExperts": 175,
       "lastUpdated": "9/10"
     },
     "TE": {
