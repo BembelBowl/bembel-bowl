@@ -275,6 +275,7 @@ def fetch_week_matchups(week, strict=True):
                 "awayScore": extract_team_score(away, week, away_box),
                 "homeBoxScore": home_box,
                 "awayBoxScore": away_box,
+                "tier": m.get("playoffTierType"),
             }
         )
 
@@ -283,12 +284,10 @@ def fetch_week_matchups(week, strict=True):
 
 
 def validate_matchups(games, week, strict=True):
-    if EXPECTED_MATCHUP_COUNT and len(games) != EXPECTED_MATCHUP_COUNT:
-        raise RuntimeError(
-            f"ESPN lieferte fuer Woche {week} {len(games)} statt erwarteter "
-            f"{EXPECTED_MATCHUP_COUNT} Match-ups. Breche ab, damit keine unvollstaendigen Berichte gespeichert werden."
-        )
-
+    # Reihenfolge ist wichtig: Der Score-Check kommt ZUERST. main() faengt genau
+    # diesen Fehler ("Scores fuer Woche") ab und weicht dann auf den Vorwochen-
+    # Spieltag aus. Wuerde die Anzahl-Pruefung zuerst feuern (z.B. 9 statt 10 Spiele
+    # in der ersten Playoff-Woche), liefe dieser Fallback nie an.
     if games and not any((g["homeScore"] or 0) > 0 or (g["awayScore"] or 0) > 0 for g in games):
         if strict:
             raise RuntimeError(
@@ -299,6 +298,18 @@ def validate_matchups(games, week, strict=True):
             f"WARNUNG: Alle Scores fuer Woche {week} sind derzeit 0. "
             "Im SMOKE_TEST ist das erlaubt, weil die Woche noch laufen kann."
         )
+
+    # Die feste Anzahl (10 Match-ups bei 20 Teams) gilt nur in der Regular Season.
+    # In den Playoff-Wochen liefert ESPN je nach Bracket eine andere Anzahl
+    # (Byes, Consolation, Platz-3-Spiel), daher genuegt dort mindestens ein Spiel.
+    if week <= REGULAR_SEASON_WEEKS:
+        if EXPECTED_MATCHUP_COUNT and len(games) != EXPECTED_MATCHUP_COUNT:
+            raise RuntimeError(
+                f"ESPN lieferte fuer Woche {week} {len(games)} statt erwarteter "
+                f"{EXPECTED_MATCHUP_COUNT} Match-ups. Breche ab, damit keine unvollstaendigen Berichte gespeichert werden."
+            )
+    elif not games:
+        raise RuntimeError(f"ESPN lieferte fuer Playoff-Woche {week} keine Match-ups.")
 
     missing_box = [
         f"{g['homeTeam']} vs. {g['awayTeam']}"
@@ -1820,7 +1831,8 @@ def main():
         print(
             f"  {i:02d}: {matchup['homeTeam']} {matchup['homeScore']:.2f} : "
             f"{matchup['awayScore']:.2f} {matchup['awayTeam']} "
-            f"({len(matchup['homeBoxScore'])}+{len(matchup['awayBoxScore'])} Starter)"
+            f"({len(matchup['homeBoxScore'])}+{len(matchup['awayBoxScore'])} Starter) "
+            f"[{matchup.get('tier') or '-'}]"
         )
 
     style_guide = load_style_guide()
